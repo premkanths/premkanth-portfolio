@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Premkanth KS — Full-Stack Developer</title>
+  <meta name="description" content="Premkanth KS is a full-stack developer and computer science student in Bengaluru. Explore EduPulse, AI Resume Boost, AuraSign and more projects built with Java, React and Python.">
+  <link rel="canonical" href="https://premkanths.github.io/premkanth-portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Premkanth KS — Full-Stack Developer">
+  <meta property="og:description" content="See how I built EduPulse for students, translated gestures into speech with AuraSign and tracked buses in real time.">
+  <meta property="og:url" content="https://premkanths.github.io/premkanth-portfolio/">
+  <meta property="og:image" content="https://premkanths.github.io/premkanth-portfolio/landscape.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    try {
+      document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark')
+      document.documentElement.classList.toggle('still', localStorage.getItem('effects') === 'off')
+    } catch { /* A file preview can run with storage disabled. */ }
+  </script>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+  <symbol id="rows" viewBox="0 0 24 24"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="m2 9 20-7-7 20-4-9zM11 13 22 2"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.3 9.3 0 0 1 10 3 9.2 9.2 0 1 0 21 14Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.56-3.91-1.56-.53-1.34-1.29-1.7-1.29-1.7-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.75.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.75.82 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.3 5.72.42.36.79 1.07.79 2.16v3.37c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .6"/></symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1.5h18q1.5 0 1.5 1.5v18q0 1.5-1.5 1.5H3q-1.5 0-1.5-1.5V3q0-1.5 1.5-1.5M5 9v10h3V9zm1.5-5a1.8 1.8 0 1 0 .01 3.6A1.8 1.8 0 0 0 6.5 4M10 9v10h3v-5.5c0-2.7 3.5-3 3.5 0V19h3v-6.4c0-4.7-5-4.6-6.5-2.3V9Z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="icon-next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-3 18"/></symbol>
+  <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-4 0h8"/></symbol>
+  <symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8.5" ry="3.5"/><path d="M3.5 5.5v13a8.5 3.5 0 0 0 17 0v-13m-17 6.5a8.5 3.5 0 0 0 17 0"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M6 8v8m12-8q0 7-9 10"/></symbol>
+  <symbol id="cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></symbol>
+  <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="7"/><path d="M8 15l-1 7 5-3 5 3-1-7"/></symbol>
+  <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H4q-1 0-1 2v10h1"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zm9 0v6h5m-10 5h6m-6 4h5"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M7 3H4a2 2 0 0 0-2 2 19 19 0 0 0 17 17 2 2 0 0 0 2-2v-3l-5-3-2 2q-4-2-6-6l2-2z"/></symbol>
+</svg>
+<a href="#portfolio" class="skip">Skip to projects</a>
+<header>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="Premkanth KS home">PK<span>.</span></a>
+    <nav id="navigation" aria-label="Main">
+      <a href="#home" aria-current="location">Home</a>
+      <a href="#portfolio">Projects</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="actions">
+      <button id="open-search" class="icon" aria-label="Search portfolio" aria-keyshortcuts="Control+k Meta+k" title="Search portfolio (Ctrl + K)" hidden><svg aria-hidden="true"><use href="#magnify"/></svg></button>
+      <button id="theme" class="icon" aria-label="Dark mode" aria-pressed="false"><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg></button>
+      <a class="btn primary" href="#contact">Let’s talk <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <button id="menu" class="icon" aria-label="Navigation menu" aria-expanded="false" aria-controls="navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20M2 17h20"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="home">
+    <div class="sky" aria-hidden="true">
+      <svg class="flight" viewBox="0 0 360 158" fill="none">
+        <defs>
+          <path id="route" pathLength="1" d="M6 145C63 146 189 62 142 45C92 27 76 137 189 103Q236 89 297 43"/>
+          <mask id="trail"><use href="#route" stroke="white" stroke-width="6"/></mask>
+        </defs>
+        <use href="#route" mask="url(#trail)" stroke="currentColor" stroke-width="1.6" stroke-dasharray=".009 .015"/>
+        <g class="plane" stroke-linejoin="round" stroke-width="1.5">
+          <path d="m286 32 62-23-27 57-11-23z" fill="#fff"/>
+          <path d="m304 40 44-31-38 34-7 12z" fill="#bbb5f1"/>
+          <path d="m303 55 7-12 3.5 7z" fill="#63569a"/>
+        </g>
+      </svg>
+      <div class="stars"></div>
+    </div>
+    <div class="wrap intro">
+      <div class="hello"><span aria-hidden="true">👋</span> Hello, I’m</div>
+      <h1>Premkanth KS<span>.</span></h1>
+      <p class="role">Full-Stack Developer</p>
+      <p class="bio">I build web and mobile apps with React, Java and Python. My latest project, <a href="#project/edupulse" class="project-jump">EduPulse</a>, turns exam feedback into a personal study plan.</p>
+      <div class="buttons">
+        <a href="#portfolio" class="btn primary">View projects <svg aria-hidden="true"><use href="#down"/></svg></a>
+        <a href="Premkanth_KS_Resume.pdf" target="_blank" rel="noopener" class="btn secondary"><svg aria-hidden="true"><use href="#doc"/></svg> View résumé</a>
+      </div>
+      <div class="social">
+        <a href="https://github.com/premkanths" aria-label="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+        <a href="https://www.linkedin.com/in/premkanth-ks/" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
+        <a href="mailto:premkanthks@gmail.com" aria-label="Email Premkanth"><svg aria-hidden="true"><use href="#mail"/></svg></a>
+      </div>
+    </div>
+    <div class="wrap location">
+      <button id="motion" class="icon" aria-label="Pause animations" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14" stroke-width="3"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>
+      </button>
+      <svg aria-hidden="true"><use href="#pin"/></svg> Bengaluru, India <time id="clock"></time>
+    </div>
+  </section>
+
+  <section id="portfolio" class="wrap block">
+    <div class="heading">
+      <h2>Projects<em>.</em></h2>
+      <div id="filters" role="group" aria-label="Filter projects" hidden>
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="apps" aria-pressed="false">Web apps</button>
+        <button data-filter="ai" aria-pressed="false">AI &amp; vision</button>
+        <button data-filter="play" aria-pressed="false">Games</button>
+      </div>
+      <div id="views" role="group" aria-label="Project layout" hidden>
+        <button aria-label="Grid view" title="Grid view" data-view="grid" aria-pressed="true"><svg aria-hidden="true"><use href="#tiles"/></svg></button>
+        <button aria-label="List view" title="List view" data-view="list" aria-pressed="false"><svg aria-hidden="true"><use href="#rows"/></svg></button>
+      </div>
+    </div>
+    <div id="projects">
+      <article data-key="edupulse" data-category="ai apps">
+        <div class="preview"><img src="edupulse.jpg" width="1280" height="730" alt="EduPulse landing page with separate portals for learners and instructors"></div>
+        <div class="description">
+          <div class="card-title"><h3>EduPulse</h3></div>
+          <small>React · Spring Boot · PyTorch</small>
+          <p>Review missed exam questions and get a study plan based on the topics you need to practice.</p>
+          <div class="links">
+            <a href="https://edupulse-adaptive-learning.vercel.app/" target="_blank" rel="noopener">Live demo <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="https://github.com/premkanths/edupulse-adaptive-learning" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+          </div>
+          <details>
+            <summary>Project details</summary>
+            <div class="story">
+              <h4>What should I study after an exam?</h4>
+              <p>A score tells students how they did. I built EduPulse to help them decide what to practice next. It connects each missed question to a concept, a lesson and a follow-up exercise.</p>
+              <ul>
+                <li>Teachers upload marked papers and a grading rubric. The review screen shows where each student lost marks, question by question.</li>
+                <li>A PyTorch model tracks how a student’s understanding changes across assessments. The dashboard recommends topics to revisit and offers targeted quizzes.</li>
+                <li>Jarvis, the study assistant, searches the instructor’s notes before answering. Students can type or speak a question and listen to the response.</li>
+              </ul>
+              <small>React, Java, Spring Boot, MySQL, Python, FastAPI, PyTorch, FAISS</small>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article data-key="resume" data-category="ai apps">
+        <div class="preview"><img loading="lazy" src="ai_resume_boost.webp" alt=""></div>
+        <div class="description">
+          <div class="card-title"><h3>AI Resume Boost</h3></div>
+          <small>React · Node.js · Gemini</small>
+          <p>Compare a résumé with a job posting, edit it on the page and export a new copy.</p>
+          <div class="links">
+            <a href="https://ai-resume-boost.vercel.app" target="_blank" rel="noopener">Live demo <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="https://github.com/premkanths/ai-resume-boost" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+          </div>
+          <details>
+            <summary>Project details</summary>
+            <div class="story">
+              <h4>From scanned PDF to editable résumé</h4>
+              <p>I led the full-stack development of AI Resume Boost. The tricky part was getting useful text out of both digital documents and scanned résumés.</p>
+              <ul>
+                <li>The upload service extracts text from PDF and DOCX files. If a scan has no text layer, Tesseract runs optical character recognition.</li>
+                <li>Gemini compares the extracted text with the job posting. Users can review missing terms and revisit scans saved in SQLite.</li>
+                <li>The editor turns parsed sections into movable blocks on an A4 page, ready to edit and print.</li>
+              </ul>
+              <small>React, Node.js, Express, SQLite, Gemini API, Tesseract</small>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article data-key="aurasign" data-category="ai">
+        <div class="preview"><img loading="lazy" src="aurasign.webp" alt=""></div>
+        <div class="description">
+          <div class="card-title"><h3>AuraSign</h3></div>
+          <small>Python · MediaPipe · Flask</small>
+          <p>Use a webcam to sign a letter and hear a matching phrase in another language.</p>
+          <div class="links">
+            <a href="https://aurasign-1.onrender.com" target="_blank" rel="noopener">Live demo <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="https://github.com/premkanths/AuraSign" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+          </div>
+          <details>
+            <summary>Project details</summary>
+            <div class="story">
+              <h4>Giving hand gestures a voice</h4>
+              <p>I wanted someone to be able to sign a letter and hear a phrase in another language, using an ordinary webcam.</p>
+              <ul>
+                <li>MediaPipe tracks hand landmarks in each frame. A classifier identifies the signed letter from the positions of the fingers.</li>
+                <li>The app offers phrases starting with the detected letter so the user can choose a message without spelling every word.</li>
+                <li>The assistant translates the selected text and reads it aloud using text-to-speech.</li>
+              </ul>
+              <small>Python, Flask, MediaPipe, OpenCV, Text-to-speech</small>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article data-key="livebus" data-category="apps">
+        <div class="preview"><img loading="lazy" src="live_bus_tracking.webp" alt=""></div>
+        <div class="description">
+          <div class="card-title"><h3>LiveBus Tracker</h3></div>
+          <small>Next.js · Firebase · Leaflet</small>
+          <p>Choose a bus route and follow the driver’s position on a live map.</p>
+          <div class="links">
+            <a href="https://livebus-v7.vercel.app/login" target="_blank" rel="noopener">Live demo <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="https://github.com/premkanths/livebus-v7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+          </div>
+          <details>
+            <summary>Project details</summary>
+            <div class="story">
+              <h4>One route, three views</h4>
+              <p>A passenger needs a map, a driver needs a way to share a position, and an administrator needs to keep stops up to date. I built separate views around those tasks.</p>
+              <ul>
+                <li>Drivers share their GPS coordinates during a trip. Firestore keeps the latest position in sync across devices.</li>
+                <li>Passengers search for a route and follow its bus on a Leaflet map.</li>
+                <li>Administrators edit the order of stops without having to change the map code.</li>
+              </ul>
+              <small>Next.js, JavaScript, Firebase Auth, Firestore, Leaflet</small>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article data-key="nursery" data-category="apps">
+        <div class="preview"><img loading="lazy" src="e_plant_shopping.webp" alt=""></div>
+        <div class="description">
+          <div class="card-title"><h3>Paradise Nursery</h3></div>
+          <small>React · Redux Toolkit · Vite</small>
+          <p>Browse houseplants by category and see cart totals update as you shop.</p>
+          <div class="links">
+            <a href="https://e-plant-shopping-jet-eta.vercel.app" target="_blank" rel="noopener">Live demo <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="https://github.com/premkanths/e-plantShopping" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+          </div>
+          <details>
+            <summary>Project details</summary>
+            <div class="story">
+              <h4>Keeping the cart in sync</h4>
+              <p>In Paradise Nursery, the product list, header and checkout all need to agree about what the customer has added.</p>
+              <ul>
+                <li>Products are grouped by category, with prices and an add-to-cart action on each card.</li>
+                <li>Redux Toolkit keeps quantities in one store shared by the catalog and shopping cart.</li>
+                <li>Changing an item updates the header count, line totals and full order total together.</li>
+              </ul>
+              <small>React, Redux Toolkit, Vite, CSS</small>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article data-key="games" data-category="play">
+        <div class="preview"><img loading="lazy" src="mini_games_hub.webp" alt=""></div>
+        <div class="description">
+          <div class="card-title"><h3>Mini Games Hub</h3></div>
+          <small>React · TypeScript · Tailwind CSS</small>
+          <p>Play Snake, Tic Tac Toe, Rock Paper Scissors and a memory game in the browser.</p>
+          <div class="links">
+            <a href="https://premkanth-minigameshub.netlify.app" target="_blank" rel="noopener">Live demo <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="https://github.com/premkanths/mini-gameshub" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+          </div>
+          <details>
+            <summary>Project details</summary>
+            <div class="story">
+              <h4>Four games, one interface</h4>
+              <p>I built a shared home for Tic Tac Toe, Snake, Rock Paper Scissors and a memory card game.</p>
+              <ul>
+                <li>Game cards let players choose a game from one place.</li>
+                <li>A shared layout keeps navigation consistent across all four games.</li>
+                <li>Separate React components manage the board, moves and rules for each game.</li>
+              </ul>
+              <small>React, TypeScript, Tailwind CSS</small>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article data-key="workspace" data-category="apps">
+        <div class="preview"><img loading="lazy" src="workspace_hub.webp" alt=""></div>
+        <div class="description">
+          <div class="card-title"><h3>WorkspaceHub PK</h3></div>
+          <small>JavaScript · CSS · Local storage</small>
+          <p>Organize tasks, move sticky notes around a board and save daily notes locally.</p>
+          <div class="links">
+            <a href="https://workspacehubpk.netlify.app" target="_blank" rel="noopener">Live demo <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="https://github.com/premkanths/workspace" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+          </div>
+          <details>
+            <summary>Project details</summary>
+            <div class="story">
+              <h4>A workspace without a sign-in</h4>
+              <p>I built a browser-based workspace for switching between a structured task list and a free-form board of ideas.</p>
+              <ul>
+                <li>Tasks support priorities, tags and due dates. Filters separate active work from completed items.</li>
+                <li>BoxPad lets users move, resize and lock notes on a grid.</li>
+                <li>Calendar entries and notes stay on the current device through local storage.</li>
+              </ul>
+              <small>JavaScript, HTML, CSS, Local storage</small>
+            </div>
+          </details>
+        </div>
+      </article>
+      <article data-key="typing" data-category="play ai">
+        <div class="preview"><img loading="lazy" src="typing_fun.webp" alt=""></div>
+        <div class="description">
+          <div class="card-title"><h3>Typing Fun</h3></div>
+          <small>JavaScript · Gemini · CSS</small>
+          <p>Test your typing speed against a timer with practice passages generated from a prompt.</p>
+          <div class="links">
+            <a href="https://premkanths.github.io/typing-fun/" target="_blank" rel="noopener">Live demo <svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="https://github.com/premkanths/typing-fun" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg> Code</a>
+          </div>
+          <details>
+            <summary>Project details</summary>
+            <div class="story">
+              <h4>Typing practice on a topic you choose</h4>
+              <p>I wanted typing practice to stay interesting after the first few rounds, so I added custom text alongside timed drills.</p>
+              <ul>
+                <li>Choose a timer and start typing to see words per minute update during the round.</li>
+                <li>A prompt can generate a fresh practice passage through Gemini.</li>
+                <li>Fonts, color themes and sound effects let players adjust the typing environment.</li>
+              </ul>
+              <small>JavaScript, HTML, CSS, Gemini API</small>
+            </div>
+          </details>
+        </div>
+      </article>
+    </div>
+    <p id="project-count" role="status" class="sr-only"></p>
+  </section>
+  <section id="about" class="tint">
+    <div class="wrap block about">
+      <div class="portrait-stage">
+        <svg class="sketch" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 4Q59 55 6 60Q59 61 60 116Q61 61 114 60Q61 58 60 4Z"/><path d="M96 8Q95 26 78 27Q95 28 96 46Q97 28 114 27Q97 26 96 8Z"/></svg>
+        <div class="portrait-frame">
+        <img class="portrait" src="premkanth-portrait.webp" alt="Premkanth KS outdoors" loading="lazy" width="576" height="1024">
+        <button id="open-photo" aria-label="View full portrait" aria-haspopup="dialog" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
+        </button>
+        </div>
+      </div>
+      <div class="bio-panel">
+        <h2>About me<em>.</em></h2>
+        <p class="lead">I’m a computer science student at Presidency University in Bengaluru, graduating in 2027.</p>
+        <p>I work on both the interface and the code behind it. For LiveBus, that meant connecting a driver’s GPS updates to the moving marker a passenger sees on the map.</p>
+        <p>I led the team behind AI Resume Boost, built Android features at ApexPlanet and earned a 50-day LeetCode badge while practicing algorithms in Java.</p>
+        <dl id="stats-focus">
+          <div><dt>CGPA</dt><dd>8.87</dd></div>
+          <div><dt>LeetCode problems</dt><dd>150+</dd></div>
+          <div><dt>Internships</dt><dd>2</dd></div>
+        </dl>
+        <a class="text-link" href="Premkanth_KS_Resume.pdf" download="Premkanth_KS_Resume.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#download"/></svg> <span>Download résumé</span> <small>PDF</small></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="wrap block">
+    <h2>Skills<em>.</em></h2>
+    <div class="skills-grid">
+      <div class="skill-picker" role="group" aria-label="Skill categories" hidden></div>
+      <div class="skill-display">
+        <div class="skill-panel" id="skill-0" data-projects="aurasign typing">
+          <h3><svg aria-hidden="true"><use href="#code"/></svg> Languages</h3>
+          <p>I use Java for APIs and Android, Python for computer vision, and JavaScript for browser interactions.</p>
+          <ul><li>Java</li><li>JavaScript</li><li>Python</li><li>SQL</li><li>C++</li></ul>
+        </div>
+        <div class="skill-panel" id="skill-1" data-projects="nursery livebus">
+          <h3><svg aria-hidden="true"><use href="#monitor"/></svg> Front end</h3>
+          <p>I build reusable components and keep shared data, like a shopping cart or a live map, in sync across views.</p>
+          <ul><li>React</li><li>Next.js</li><li>Redux Toolkit</li><li>Tailwind CSS</li><li>HTML</li><li>CSS</li></ul>
+        </div>
+        <div class="skill-panel" id="skill-2" data-projects="edupulse resume">
+          <h3><svg aria-hidden="true"><use href="#layers"/></svg> Back end</h3>
+          <p>I build APIs that handle document uploads, run analysis and return results to the interface.</p>
+          <ul><li>Spring Boot</li><li>Spring MVC</li><li>REST APIs</li><li>Node.js</li><li>Express</li><li>FastAPI</li></ul>
+        </div>
+        <div class="skill-panel" id="skill-3" data-projects="edupulse livebus">
+          <h3><svg aria-hidden="true"><use href="#data"/></svg> Databases</h3>
+          <p>I use relational tables for course and exam records and live data updates to share bus positions.</p>
+          <ul><li>MySQL</li><li>SQLite</li><li>MongoDB</li><li>Firebase</li><li>Firestore</li></ul>
+        </div>
+        <div class="skill-panel" id="skill-4" data-projects="aurasign resume">
+          <h3><svg aria-hidden="true"><use href="#cpu"/></svg> AI &amp; vision</h3>
+          <p>I connect models to everyday inputs, from hand movements in a camera feed to text extracted from a résumé.</p>
+          <ul><li>PyTorch</li><li>FAISS</li><li>Gemini API</li><li>MediaPipe</li><li>OpenCV</li></ul>
+        </div>
+        <div class="skill-panel" id="skill-5" data-projects="edupulse resume">
+          <h3><svg aria-hidden="true"><use href="#branch"/></svg> Tools</h3>
+          <p>I use Git and GitHub to track changes and Docker to run the services behind my full-stack projects.</p>
+          <ul><li>Git</li><li>GitHub</li><li>Docker</li><li>Android Studio</li><li>VS Code</li></ul>
+        </div>
+      </div>
+    </div>
+    <p class="core"><strong>Computer science</strong> Data structures and algorithms, object-oriented programming, database management, operating systems, and networks.</p>
+  </section>
+
+  <section id="experience" class="tint">
+    <div class="wrap block">
+      <h2>Experience<em>.</em></h2>
+      <div class="timeline">
+        <div>
+          <small>Jun – Jul 2026</small>
+          <div>
+            <h3>Web Development Intern</h3>
+            <strong>Codec Technologies</strong>
+            <p>I built 10+ responsive pages with reusable React components, connected them to 5+ REST endpoints and fixed layout issues across screen sizes.</p>
+            <a class="text-link" href="codec%20Internship%20Certificate.pdf" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#award"/></svg> Web internship certificate <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <small>Jul – Aug 2025</small>
+          <div>
+            <h3>App Development Intern</h3>
+            <strong>ApexPlanet Software</strong>
+            <p>I developed Android features in Java and tested how the same screens worked on different devices. I worked with the team to reproduce bugs and check each fix.</p>
+            <a class="text-link" href="app_cert.jpeg" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#award"/></svg> App internship certificate <svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div id="education">
+        <h2>Education<em>.</em></h2>
+        <div class="schools">
+          <div>
+            <small>2023 – 2027</small>
+            <h3>B.Tech in Computer Science and Engineering</h3>
+            <p>Presidency University, Bengaluru</p>
+            <strong>CGPA 8.87 / 10</strong>
+          </div>
+          <div>
+            <small>2023</small>
+            <h3>Pre-University · Science</h3>
+            <p>Sri Narayana PU College, Malur</p>
+            <strong>92.66%</strong>
+          </div>
+          <div>
+            <small>2021</small>
+            <h3>Secondary School</h3>
+            <p>Shree Gurudarshan English Medium Public High School, Malur</p>
+            <strong>79.8%</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications" class="wrap block">
+    <h2>Certifications<em>.</em></h2>
+    <div class="courses">
+      <a href="Coursera%20premkanth.jpg" target="_blank" rel="noopener">
+        <div class="certificate"><img src="Coursera%20premkanth.jpg" loading="lazy" alt=""></div>
+        <span><small>IBM · Coursera</small>Developing Front-End Apps with React</span>
+        <svg aria-hidden="true"><use href="#out"/></svg>
+      </a>
+      <a href="googlecloud.pdf" target="_blank" rel="noopener">
+        <div class="certificate"><img src="cloud-course.jpg" loading="lazy" alt=""></div>
+        <span><small>Simplilearn SkillUp</small>Trust &amp; Security with Google Cloud</span>
+        <svg aria-hidden="true"><use href="#out"/></svg>
+      </a>
+      <a href="Deloitte-premkanth.pdf" target="_blank" rel="noopener">
+        <div class="certificate"><img src="deloitte-course.jpg" loading="lazy" alt=""></div>
+        <span><small>Deloitte · Forage</small>Technology Job Simulation</span>
+        <svg aria-hidden="true"><use href="#out"/></svg>
+      </a>
+      <a href="udamy-javascript.pdf" target="_blank" rel="noopener">
+        <div class="certificate"><img src="js-course.jpg" loading="lazy" alt=""></div>
+        <span><small>Udemy</small>JavaScript Fundamentals to Advanced</span>
+        <svg aria-hidden="true"><use href="#out"/></svg>
+      </a>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="fireflies" aria-hidden="true"></div>
+    <div class="wrap block contact">
+      <div>
+        <h2>Let’s talk<em>.</em></h2>
+        <p>Have an internship or a project in mind? Tell me what you’re building and how I can help.</p>
+        <div class="address">
+          <a id="email" href="mailto:premkanthks@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg> <span>premkanthks@gmail.com</span></a>
+          <button id="copy" class="icon" aria-label="Copy email address" title="Copy email address" hidden><svg aria-hidden="true"><use href="#icon-copy"/></svg></button>
+        </div>
+        <small id="copied" role="status"></small>
+        <a href="tel:+918088113122"><svg aria-hidden="true"><use href="#phone"/></svg> +91 80881 13122</a>
+        <div class="links">
+          <a href="https://github.com/premkanths">GitHub</a>
+          <a href="https://www.linkedin.com/in/premkanth-ks/">LinkedIn</a>
+          <a href="https://x.com/Premkant_h">X</a>
+          <a href="https://instagram.com/_prem_kanth_s_">Instagram</a>
+        </div>
+      </div>
+      <form id="contactForm" action="https://api.web3forms.com/submit" method="post">
+        <input type="hidden" name="access_key" value="1dc41d71-c0ab-4ca6-bcc0-a0c6767a7714">
+        <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+        <label>Name<input placeholder="Your name" name="name" autocomplete="name" required maxlength="100"></label>
+        <label>Email<input placeholder="you@example.com" name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label class="wide">Subject<input placeholder="What’s on your mind?" name="subject" required maxlength="150"></label>
+        <label class="wide">Message<textarea placeholder="Tell me a little about your idea…" name="message" rows="4" required maxlength="3000"></textarea></label>
+        <button class="btn primary wide">Send message <svg aria-hidden="true"><use href="#send"/></svg></button>
+        <output class="wide" role="status"></output>
+        <a id="draft" class="text-link wide" hidden>Open draft in email app <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 Premkanth KS</span>
+  <a href="https://github.com/premkanths/premkanth-portfolio"><svg aria-hidden="true"><use href="#github"/></svg> Source code</a>
+  <a href="#home">Back to top ↑</a>
+</div></footer>
+
+<dialog id="photo" aria-label="Portrait of Premkanth KS">
+  <button class="icon dismiss" aria-label="Close photo" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <img width="576" height="1024" alt="Premkanth KS outdoors" loading="lazy" src="premkanth-portrait.webp">
+</dialog>
+<dialog id="project" aria-labelledby="project-title">
+  <div class="dialog-bar">
+    <small id="position"></small>
+    <button class="icon dismiss" aria-label="Close project" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div id="project-body"></div>
+  <div class="dialog-controls">
+    <button class="text-link" id="previous"><svg aria-hidden="true"><use href="#icon-next"/></svg> Previous</button>
+    <button class="text-link" id="next">Next project <svg aria-hidden="true"><use href="#icon-next"/></svg></button>
+  </div>
+</dialog>
+<dialog id="search" aria-label="Search portfolio">
+  <div class="dialog-bar">
+    <svg aria-hidden="true"><use href="#magnify"/></svg>
+    <input type="search" id="query" autofocus placeholder="Search projects, skills, certificates…" aria-label="Search portfolio" autocomplete="off">
+    <button class="icon dismiss" aria-label="Close search"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div id="results"></div>
+  <div class="hint"><span>↑ ↓ Navigate</span><span>Enter Open</span><span>Esc Close</span></div>
+  <div id="result-count" role="status" class="sr-only"></div>
+</dialog>
+</body>
+</html>
