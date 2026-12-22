@@ -100,7 +100,7 @@ if ('IntersectionObserver' in window) {
       delay += 65
     }
   })
-  all('.heading, #projects article, .about > div, #skills h2, .skills-grid, .timeline > div, .schools > div, .courses a, .contact > div, #contactForm')
+  all('.heading, #projects, .about > div, #skills h2, .skills-grid, .timeline > div, .schools > div, .courses a, .contact > div, #contactForm')
     .forEach(element => observer.observe(element))
 }
 
@@ -183,33 +183,102 @@ addEventListener('resize', trackSection)
 if ('ResizeObserver' in window) new ResizeObserver(trackSection).observe(document.body)
 trackSection()
 
-// Use the static cards as the single source for the grid, project viewer and search.
+// Native horizontal scrolling keeps touch, trackpad and keyboard navigation in sync.
 const cards = all('#projects article')
-const grid = find('#projects')
+const track = find('#projects')
 const filters = find('#filters')
-const views = find('#views')
-filters.hidden = views.hidden = false
+const arrows = find('#project-arrows')
+const left = find('#slide-left')
+const right = find('#slide-right')
+const dots = find('#project-dots')
+const range = find('#project-count')
+let matches = cards
+let capacity = 0
+let last = 0
+let position = 0
 
-function refreshGrid() {
-  const category = find('[aria-pressed="true"]', filters).dataset.filter
-  const layout = find('[aria-pressed="true"]', views).dataset.view
-  grid.classList.toggle('list-view', layout === 'list')
-  let count = 0
-  for (const card of cards) {
-    card.hidden = category !== 'all' && !card.dataset.category.split(' ').includes(category)
-    if (!card.hidden) reveal(card, Math.min(count++ * 40, 160), 12)
-  }
-  find('#project-count').textContent = count + ' projects shown in ' + layout + ' view'
+function indicate(index) {
+  position = Math.max(0, Math.min(last, index))
+  left.disabled = position === 0
+  right.disabled = position === last
+  Array.from(dots.children).forEach((dot, i) => {
+    if (i === position) dot.setAttribute('aria-current', 'true')
+    else dot.removeAttribute('aria-current')
+  })
+  const end = Math.min(position + capacity, matches.length)
+  const message = 'Showing projects ' + (position + 1) + ' to ' + end + ' of ' + matches.length
+  if (range.textContent !== message) range.textContent = message
 }
-for (const group of [filters, views]) {
-  group.onclick = event => {
-    const chosen = event.target.closest('button')
-    if (!chosen || chosen.getAttribute('aria-pressed') === 'true') return
-    for (const button of all('button', group)) {
-      button.setAttribute('aria-pressed', String(button === chosen))
-    }
-    refreshGrid()
+
+function slideTo(index, smooth = true) {
+  indicate(index)
+  track.scrollTo({
+    left: matches[position].offsetLeft,
+    behavior: smooth && allowMotion() ? 'smooth' : 'instant'
+  })
+}
+
+function layoutProjects(start) {
+  capacity = Number(getComputedStyle(track).getPropertyValue('--visible'))
+  last = Math.max(0, matches.length - capacity)
+  dots.hidden = arrows.hidden = last === 0
+  dots.replaceChildren()
+  for (let i = 0; i <= last; i++) {
+    const dot = document.createElement('button')
+    dot.setAttribute('aria-label', 'Show projects starting with ' + find('h3', matches[i]).textContent)
+    dot.setAttribute('aria-controls', 'projects')
+    dot.onclick = () => slideTo(i)
+    dots.append(dot)
   }
+  slideTo(start, false)
+}
+
+filters.hidden = false
+track.classList.add('enhanced')
+layoutProjects(0)
+left.onclick = () => slideTo(position - 1)
+right.onclick = () => slideTo(position + 1)
+track.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return
+  const targets = { ArrowLeft: position - 1, ArrowRight: position + 1, Home: 0, End: last }
+  if (!Object.hasOwn(targets, event.key)) return
+  event.preventDefault()
+  track.focus({preventScroll: true})
+  slideTo(targets[event.key])
+})
+// Keep the target during a smooth slide so rapid arrow presses advance multiple cards.
+function syncPosition() {
+  const step = matches[1]?.offsetLeft
+  if (!step) return
+  const index = Math.round(track.scrollLeft / step)
+  if (index !== position) indicate(index)
+}
+if ('onscrollend' in track) {
+  track.addEventListener('scrollend', syncPosition)
+} else {
+  let scrollTimer
+  track.addEventListener('scroll', () => {
+    clearTimeout(scrollTimer)
+    scrollTimer = setTimeout(syncPosition, 120)
+  }, { passive: true })
+}
+addEventListener('resize', () => {
+  if (capacity !== Number(getComputedStyle(track).getPropertyValue('--visible'))) layoutProjects(position)
+})
+
+filters.onclick = event => {
+  const chosen = event.target.closest('button')
+  if (!chosen || chosen.getAttribute('aria-pressed') === 'true') return
+  for (const button of all('button', filters)) {
+    button.setAttribute('aria-pressed', String(button === chosen))
+  }
+  const category = chosen.dataset.filter
+  cards.forEach(card => {
+    card.hidden = category !== 'all' && !card.dataset.category.split(' ').includes(category)
+  })
+  matches = cards.filter(card => !card.hidden)
+  layoutProjects(0)
+  matches.slice(0, capacity).forEach((card, i) => reveal(card, i * 40, 12))
 }
 
 const project = find('#project')
@@ -294,7 +363,7 @@ if (typeof project.showModal === 'function') {
     button.className = 'details-button'
     button.setAttribute('aria-label', 'Details for ' + projectTitle(card))
     button.setAttribute('aria-haspopup', 'dialog')
-    button.onclick = () => openProject(card, cards.filter(item => !item.hidden))
+    button.onclick = () => openProject(card, matches)
     find('.card-title', card).append(button)
     find('details', card).hidden = true
   }

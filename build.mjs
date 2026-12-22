@@ -16,7 +16,7 @@ const urls = [
 for (const [,url] of urls) {
   if (url.startsWith('#project/')) assert(projects.includes(url.slice(9)), 'Missing project ' + url)
   else if (url.startsWith('#')) assert(ids.includes(url.slice(1)), 'Missing target ' + url)
-  else if (!/^(https:|mailto:|tel:)/.test(url)) files.add(decodeURIComponent(url))
+  else if (!/^(https:|mailto:|tel:)/.test(url)) files.add(decodeURIComponent(url.split('?')[0]))
 }
 mkdirSync('dist', {recursive:true})
 for (const file of files) {

@@ -19,13 +19,11 @@
     } catch { /* A file preview can run with storage disabled. */ }
   </script>
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="script.js"></script>
+  <link rel="stylesheet" href="styles.css?v=carousel-1">
+  <script defer src="script.js?v=carousel-1"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
-  <symbol id="rows" viewBox="0 0 24 24"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></symbol>
   <symbol id="send" viewBox="0 0 24 24"><path d="m2 9 20-7-7 20-4-9zM11 13 22 2"/></symbol>
   <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></symbol>
@@ -114,19 +112,19 @@
 
   <section id="portfolio" class="wrap block">
     <div class="heading">
-      <h2>Projects<em>.</em></h2>
+      <h2 id="projects-title">Projects<em>.</em></h2>
       <div id="filters" role="group" aria-label="Filter projects" hidden>
         <button data-filter="all" aria-pressed="true">All</button>
         <button data-filter="apps" aria-pressed="false">Web apps</button>
         <button data-filter="ai" aria-pressed="false">AI &amp; vision</button>
         <button data-filter="play" aria-pressed="false">Games</button>
       </div>
-      <div id="views" role="group" aria-label="Project layout" hidden>
-        <button aria-label="Grid view" title="Grid view" data-view="grid" aria-pressed="true"><svg aria-hidden="true"><use href="#tiles"/></svg></button>
-        <button aria-label="List view" title="List view" data-view="list" aria-pressed="false"><svg aria-hidden="true"><use href="#rows"/></svg></button>
+      <div id="project-arrows" role="group" aria-label="Slide projects" hidden>
+        <button id="slide-left" aria-label="Previous project" aria-controls="projects"><svg aria-hidden="true"><use href="#icon-next"/></svg></button>
+        <button id="slide-right" aria-label="Next project" aria-controls="projects"><svg aria-hidden="true"><use href="#icon-next"/></svg></button>
       </div>
     </div>
-    <div id="projects">
+    <div id="projects" tabindex="0" role="region" aria-roledescription="carousel" aria-labelledby="projects-title">
       <article data-key="edupulse" data-category="ai apps">
         <div class="preview"><img src="edupulse.jpg" width="1280" height="730" alt="EduPulse landing page with separate portals for learners and instructors"></div>
         <div class="description">
@@ -328,6 +326,7 @@
         </div>
       </article>
     </div>
+    <div id="project-dots" role="group" aria-label="Project positions" hidden></div>
     <p id="project-count" role="status" class="sr-only"></p>
   </section>
   <section id="about" class="tint">

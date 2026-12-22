@@ -91,15 +91,39 @@ p:not(.bio,.role),footer{color:var(--muted)}
 /* Project gallery */
 #previous svg{transform:rotate(180deg)}
 .heading{gap:24px}
-#filters,#views,.card-title,.links{display:flex;align-items:center}
+#filters,#project-arrows,.card-title,.links{display:flex;align-items:center}
 #filters{gap:5px;margin-left:auto}
 #filters button{padding:9px 16px;font-size:14px;border-radius:40px;color:var(--muted)}
-#filters button:hover,#views button:hover{color:var(--accent);background:var(--soft)}
+#filters button:hover{color:var(--accent);background:var(--soft)}
 #filters button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-#views{border:1px solid var(--line);border-radius:13px;padding:3px;gap:2px}
-#views button{display:grid;place-items:center;border-radius:9px;width:36px;height:34px;color:var(--muted)}
-#views [aria-pressed=true]{background:var(--soft);color:var(--accent)}
-#projects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px;grid-auto-rows:1fr}
+#project-arrows{gap:9px}
+#project-arrows button{
+  width:44px;height:44px;display:grid;place-items:center;border-radius:50%;
+  border:1px solid var(--line);color:var(--ink);font-size:17px
+}
+#slide-left svg{transform:rotate(180deg)}
+#project-arrows button:not(:disabled):hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+#project-arrows button:disabled{opacity:.4;cursor:default}
+#projects{
+  --visible:3;--gap:22px;
+  position:relative;display:grid;grid-auto-flow:column;
+  grid-auto-columns:calc((100% + var(--gap)) / var(--visible) - var(--gap));
+  gap:var(--gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  padding-block:10px 26px;margin-block:-10px -26px;
+}
+#projects.enhanced{scrollbar-width:none}
+#projects:focus-visible{outline-offset:-2px;border-radius:20px}
+#projects.enhanced::-webkit-scrollbar{display:none}
+#projects article{scroll-snap-align:start;min-width:0}
+#projects article:has(.details-button:focus-visible){outline-offset:-3px}
+#project-dots{display:flex;justify-content:center;margin:19px auto -12px}
+#project-dots button{display:grid;place-items:center;min-width:26px;height:36px;padding-inline:5px}
+#project-dots button::after{
+  content:"";width:8px;height:8px;border-radius:8px;background:var(--line);
+  transition:background .2s,width .25s
+}
+#project-dots button:hover::after{background:var(--muted)}
+#project-dots button[aria-current]::after{background:var(--accent);width:26px}
 article{display:flex;flex-direction:column;position:relative;isolation:isolate;border-radius:20px;padding:9px;background:var(--paper);border:1px solid var(--line);transition:border-color .25s,box-shadow .3s}
 article:is(:hover,:focus-within){border-color:color-mix(in srgb,var(--accent) 42%,var(--line));box-shadow:0 15px 35px -14px #24195829}
 [data-key="edupulse"]{--from:#ffe5ac;--to:#ffac7c}
@@ -137,15 +161,6 @@ article .links a{position:relative;z-index:1}
 article .links a:first-child svg,.courses a>svg{transition:transform .22s}
 article .links a:hover svg,.courses a:hover>svg{transform:translate(2px,-2px)}
 summary{cursor:pointer;font-weight:bold;margin-top:15px}
-#projects.list-view{grid-template-columns:1fr;gap:0;grid-auto-rows:auto}
-.list-view article{display:grid;grid-template-columns:145px 1fr;gap:26px;border-width:0 0 1px;border-radius:0;padding:20px 10px;align-items:center}
-.list-view article:hover{background:var(--soft);box-shadow:none}
-.list-view .description{padding:0;display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center}
-.list-view .card-title{justify-content:start}
-.list-view .description small,.list-view .description p{grid-column:1}
-.list-view .description p{margin:0}
-.list-view .description small{margin:4px 0}
-.list-view .links{grid-area:1/2/4/3;margin:auto;border:0;padding:0;font-size:14px;justify-content:end}
 
 /* Profile */
 #about{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 16% 60%,#9a87ff30,transparent 49%),var(--soft)}
@@ -345,7 +360,7 @@ dialog::backdrop{background:#10112a99;backdrop-filter:blur(6px)}
   #email{gap:6px}
 }
 @media(max-width:1240px){
-  #projects,.courses{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .courses{grid-template-columns:repeat(2,minmax(0,1fr))}
   article .preview{aspect-ratio:1.85;padding:5% 9%}
   .card-title h3{font-size:23px}
   .description{padding:17px 14px 10px}
@@ -357,6 +372,7 @@ dialog::backdrop{background:#10112a99;backdrop-filter:blur(6px)}
   .about{gap:7%}
 }
 @media(max-width:1020px){
+  #projects{--visible:2;--gap:18px}
   .heading{gap:12px}
   #filters button{padding:9px 12px}
   .skills-grid{gap:4%;grid-template-columns:31% 1fr}
@@ -367,16 +383,11 @@ dialog::backdrop{background:#10112a99;backdrop-filter:blur(6px)}
   .contact{grid-template-columns:1fr 1.35fr;gap:4%}
   .contact .links{gap:13px;font-size:14px}
   .contact p{font-size:16px}
-  .list-view article{grid-template-columns:115px 1fr;gap:18px}
-  .list-view .links{grid-area:3/1;justify-content:start;margin:10px 0 0}
-  .list-view .description{grid-template-columns:1fr}
-  .list-view .card-title{justify-content:space-between}
-  .list-view .description p{display:none}
 }
 @media(max-width:880px){
   .heading{display:grid;grid-template-columns:1fr auto;gap:18px}
   #filters{grid-column:1/-1;grid-row:2;margin:0;gap:4px}
-  #views{justify-self:end}
+  #project-arrows{justify-self:end}
   .about{grid-template-columns:36% 1fr}
   .portrait{aspect-ratio:2/3}
   .timeline{--rail:23%}
@@ -411,15 +422,8 @@ dialog::backdrop{background:#10112a99;backdrop-filter:blur(6px)}
   footer a:first-of-type{margin-right:0}
 }
 @media(max-width:680px){
-  #projects,form{grid-template-columns:100%}
-  #projects{gap:22px;grid-auto-rows:auto}
-  .list-view article{padding:16px 0;grid-template-columns:23% 1fr;gap:13px}
-  .list-view .preview{aspect-ratio:1;padding:7%}
-  .list-view .preview img{aspect-ratio:1.25}
-  .list-view .description small{font-size:11px}
-  .list-view .card-title h3{font-size:18px}
-  .list-view .links{font-size:12px;gap:17px}
-  .list-view .details-button{width:23px;height:23px}
+  form{grid-template-columns:100%}
+  #projects{--visible:1;--gap:16px}
   #filters{justify-content:space-between}
   #filters button{font-size:13px;padding:9px 12px}
   .timeline{--rail:6px}
@@ -461,7 +465,6 @@ dialog::backdrop{background:#10112a99;backdrop-filter:blur(6px)}
   .contact .links{font-size:13px;gap:12px}
   .contact #email{font-size:14px;gap:6px}
   .skill-picker button{padding:9px 4px}
-  .list-view .card-title h3{font-size:16px}
 }
 @media(prefers-reduced-motion:no-preference){
   html:not(.still) .fireflies i{animation:float-up linear infinite}
